@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HumanDecoder.DecodingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:vm="clr-namespace:HumanDecoder.ViewModels"
+    x:Name="xDecodingPage"
+    x:DataType="vm:DecoderViewModel">
+    <Grid RowDefinitions="*, Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*, *">
+            <Grid Grid.Column="0" RowDefinitions="*, Auto">
+                <VerticalStackLayout Grid.Row="0" IsVisible="{Binding Decoded}">
+                    <HorizontalStackLayout>
+                        <Label Style="{StaticResource DescLabel}" Text="Płeć:" />
+                        <Label Style="{StaticResource DataLabel}" Text="{Binding Gender}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <Label Style="{StaticResource DescLabel}" Text="Data urodzenia:" />
+                        <Label Style="{StaticResource DataLabel}" Text="{Binding BirthDate}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <Label Style="{StaticResource DescLabel}" Text="Wiek:" />
+                        <Label Style="{StaticResource DataLabel}" Text="{Binding Age}" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <Label Style="{StaticResource DescLabel}" Text="Do urodzin pozostało:" />
+                        <Label Style="{StaticResource DataLabel}" Text="{Binding NextBirthdayDays}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
