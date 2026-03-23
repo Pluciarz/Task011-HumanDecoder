@@ -5,7 +5,7 @@ using HumanDecoder.Data;
 
 namespace HumanDecoder.Models
 {
-    internal class Human
+    public class Human
     {
         public DateTime BirthDate { get; set; }
         public Gender Gender { get; set; }

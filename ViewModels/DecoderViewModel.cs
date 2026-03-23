@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HumanDecoder.Models;
+using HumanDecoder.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,6 +17,7 @@ namespace HumanDecoder.ViewModels
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(Gender))]
         [NotifyPropertyChangedFor(nameof(BirthDate))]
+        [NotifyPropertyChangedFor(nameof(Decoded))]
         private Human? _human;
 
         public string Gender
@@ -48,10 +50,23 @@ namespace HumanDecoder.ViewModels
             }
         }
 
+        public bool Decoded
+        {
+            get
+            {
+                if (_pesel != null)
+                {
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
         [RelayCommand]
         public async Task DecodePesel()
         {
-
+            
         }
     }
 }

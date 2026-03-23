@@ -6,7 +6,18 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:vm="clr-namespace:HumanDecoder.ViewModels"
     x:Name="xDecodingPage"
-    x:DataType="vm:DecoderViewModel">
+    x:DataType="vm:DecoderViewModel"
+    Title="Dekoder">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="DescLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource Primary}" />
+            </Style>
+            <Style x:Key="DataLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
     <Grid RowDefinitions="*, Auto">
         <Grid Grid.Row="0" ColumnDefinitions="*, *">
             <Grid Grid.Column="0" RowDefinitions="*, Auto">
@@ -26,6 +37,12 @@
                     <HorizontalStackLayout>
                         <Label Style="{StaticResource DescLabel}" Text="Do urodzin pozostało:" />
                         <Label Style="{StaticResource DataLabel}" Text="{Binding NextBirthdayDays}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1">
+                    <HorizontalStackLayout>
+                        <Button Text="Dekoduj" />
+                        <Entry x:Name="Tekst" />
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
             </Grid>

@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Maui;
 using HumanDecoder;
+using HumanDecoder.Services;
 using HumanDecoder.ViewModels;
 
 public static class MauiProgram

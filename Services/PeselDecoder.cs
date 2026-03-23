@@ -11,12 +11,32 @@ namespace HumanDecoder.Services
         private Random _random = new();
         public string EncodePesel(DateTime birthDate, Gender gender)
         {
+            int suma = 0;
+            int i = 0;
             int[] weights = { 1, 3, 7, 9, 1, 3, 7, 9, 1, 3 };
             string pesel = EncodeBirthDate(birthDate) + EncodePpp(gender);
             foreach (int weight in weights)
             {
-
+                if (pesel[i] * weight > 9)
+                {
+                    suma += pesel[i] % 10 * weight;
+                }
+                else
+                {
+                    suma += pesel[i] % 10 * weight;
+                }
+                i++;
             }
+            if (suma > 9)
+            {
+                suma = 10 - suma % 10;
+            }
+            else
+            {
+                suma = 10 - suma;
+            }
+            pesel += suma.ToString();
+            return pesel;
         }
 
         private string EncodeBirthDate(DateTime birthDate)

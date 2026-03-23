@@ -6,9 +6,13 @@
     xmlns:local="clr-namespace:HumanDecoder"
     Title="HumanDecoder">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <Tab Title="Dekoder">
+            <ShellContent ContentTemplate="{DataTemplate local:DecodingPage}" />
+        </Tab>
+        <Tab Title="Enkoder">
+            <ShellContent ContentTemplate="{DataTemplate local:EncodingPage}" />
+        </Tab>
+    </TabBar>
 
 </Shell>
