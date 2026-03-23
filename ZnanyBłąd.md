@@ -1,0 +1,1 @@
+Przy 1 dekodowaniu PESEL-u występuję błąd, który powoduje, że kolor symbolu płci zawsze jest różowy niezależnie czy jest to mężczyzna czy kobieta, ale problem występuje tylko przy kompilacji w Windows Machine; nie występuje przy kompilacji do emulatora Androida.

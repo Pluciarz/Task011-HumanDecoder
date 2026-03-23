@@ -1,12 +1,41 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="HumanDecoder.EncodingPage"
-             Title="Enkoder">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:HumanDecoder.ViewModels"
+    x:Class="HumanDecoder.EncodingPage"
+    x:Name="xEncodingPage"
+    x:DataType="vm:EncoderViewModel"
+    Title="Enkoder PESEL">
+    <Grid RowDefinitions="*, Auto" Padding="15">
+        <VerticalStackLayout Grid.Row="0" VerticalOptions="Center" HorizontalOptions="Center" Spacing="10" WidthRequest="400">
+            <Label Text="Data urodzenia" TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" FontSize="16" />
+            <DatePicker Date="{Binding BirthDate}" Format="dd MMMM yyyy" />
+
+            <Label Text="Płeć" TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}" FontSize="16" Margin="0,10,0,0" />
+            <Picker
+                ItemDisplayBinding="{Binding Name}"
+                ItemsSource="{Binding Genders}"
+                SelectedItem="{Binding GenderSelected}" />
+
+            <Border
+                Opacity="{Binding PeselOpacity}"
+                Padding="20"
+                BackgroundColor="{StaticResource Primary}"
+                Margin="0,20,0,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Wygenerowany PESEL:" TextColor="{StaticResource White}" FontSize="14" />
+                    <Label Text="{Binding Pesel}" TextColor="{StaticResource White}" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" Padding="0,10,0,0">
+            <Button Text="Generuj PESEL" Command="{Binding GeneratePeselCommand}" />
+            <Button Text="Kopiuj do schowka" Command="{Binding CopyToClipboardCommand}" />
+        </HorizontalStackLayout>
+    </Grid>
 </ContentPage>
